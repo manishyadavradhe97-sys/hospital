@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="City Care Hospital — compassionate, modern multi-speciality healthcare.">
+  <title>City Care Hospital | Quality Healthcare</title>
+  <style>
+    :root{--blue:#1264a3;--deep:#0b3154;--cyan:#eaf5ff;--teal:#21a6a1;--red:#e34d55;--ink:#183247;--muted:#65798a;--white:#fff;--line:#e4edf4;--shadow:0 14px 40px rgba(14,57,91,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{text-decoration:none;color:inherit}.container{width:min(1160px,92%);margin:auto}
+    .topbar{background:var(--deep);color:#eaf5ff;font-size:13px;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px #0b31540d}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--deep);font-size:21px;line-height:1.1}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-size:26px;font-weight:800}.brand small{display:block;font-size:10px;letter-spacing:1.8px;color:var(--teal);margin-top:4px}
+    .links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650}.links a:hover{color:var(--blue)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;border:0;cursor:pointer;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-1px)}.btn.red{background:var(--red)}.menu{display:none;background:none;border:0;font-size:27px;color:var(--deep)}
+    .hero{position:relative;min-height:570px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,35,61,.88),rgba(5,35,61,.53),rgba(5,35,61,.10)),url('images/hospital-exterior.png') center/cover no-repeat;color:white}
+    .hero-content{max-width:650px;padding:85px 0}.eyebrow{display:inline-block;color:#bce9ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800;margin-bottom:15px}.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;margin:0 0 20px}.hero p{font-size:18px;color:#e8f4fc;max-width:570px;margin:0 0 28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn.outline{background:transparent;border:1px solid #ffffffa8}.quick{position:relative;margin-top:-40px;z-index:2}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.quick-item{padding:23px 20px;display:flex;gap:13px;align-items:center;border-right:1px solid var(--line)}.quick-item:last-child{border:0}.quick-icon{width:44px;height:44px;border-radius:12px;background:var(--cyan);color:var(--blue);display:grid;place-items:center;font-size:22px}.quick-item strong{display:block;font-size:14px}.quick-item span{font-size:12px;color:var(--muted)}
+    section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.kicker{color:var(--teal);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,42px);line-height:1.15;color:var(--deep);margin:9px 0 13px}.section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{height:410px;border-radius:20px;background:url('images/hospital-exterior.png') center/cover;box-shadow:var(--shadow);position:relative}.photo-note{position:absolute;bottom:22px;left:22px;background:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);font-weight:800;color:var(--deep)}.about-copy h2{font-size:38px;line-height:1.15;color:var(--deep);margin:10px 0 18px}.about-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.checks span{font-weight:650;font-size:14px}.checks span:before{content:'✓';color:var(--teal);font-weight:900;margin-right:9px}
+    .soft{background:#f5faff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:0 8px 25px #0b315408;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.card-icon{width:52px;height:52px;border-radius:14px;background:var(--cyan);display:grid;place-items:center;font-size:26px;margin-bottom:17px}.card h3{margin:0 0 8px;color:var(--deep);font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.card a{display:inline-block;margin-top:15px;color:var(--blue);font-size:13px;font-weight:800}
+    .doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.doctor{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}.doctor-pic{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#dceefa,#f4faff);font-size:76px}.doctor-info{padding:20px}.doctor-info h3{margin:0;color:var(--deep)}.doctor-info p{margin:4px 0 13px;color:var(--muted);font-size:14px}.tag{font-size:11px;font-weight:800;color:var(--teal);background:#e9f8f5;padding:6px 10px;border-radius:20px}
+    .appointment{background:linear-gradient(120deg,var(--deep),#1264a3);color:white}.appointment-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}.appointment h2{font-size:39px;line-height:1.15;margin:10px 0 15px}.appointment p{color:#d8eaf6}.appointment-form{background:white;border-radius:18px;padding:28px;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dce6ee;border-radius:8px;font:inherit;font-size:14px;background:#fbfdff}.field.full{grid-column:1/-1}.appointment-form button{grid-column:1/-1}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.review{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px}.stars{color:#f3aa32;letter-spacing:3px}.review p{color:var(--muted);font-size:14px}.review strong{color:var(--deep)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact-list{display:grid;gap:16px}.contact-row{display:flex;gap:14px;align-items:flex-start}.contact-row b{display:block;color:var(--deep)}.contact-row span{color:var(--muted);font-size:14px}.map{min-height:300px;border:0;border-radius:16px;background:#eaf3f8;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+    footer{background:#082a49;color:#d9e9f5;padding:52px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}.footer-grid h3,.footer-grid h4{color:white;margin-top:0}.footer-grid p,.footer-grid a{font-size:13px;color:#c2d5e3}.footer-grid a{display:block;margin:8px 0}.copyright{border-top:1px solid #ffffff22;margin-top:35px;padding-top:18px;text-align:center;font-size:12px;color:#a9c0d2}
+    .notice{font-size:12px;color:#718494;margin-top:12px}.mobile-emergency{display:none}
+    @media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 5%;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.quick-grid{grid-template-columns:1fr 1fr}.quick-item:nth-child(2){border-right:0}.quick-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.about-grid,.appointment-grid,.contact-grid{grid-template-columns:1fr}.cards,.doctor-grid,.reviews{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.topbar .container{justify-content:center;text-align:center}.hero{min-height:540px}.hero-content{padding:65px 0}.hero p{font-size:16px}.quick{margin-top:-25px}.quick-item{padding:15px 12px}.quick-icon{width:38px;height:38px}.quick-item strong{font-size:12px}.quick-item span{font-size:11px}section{padding:62px 0}.about-photo{height:290px}.about-copy h2,.appointment h2{font-size:31px}.cards,.doctor-grid,.reviews{grid-template-columns:1fr}.appointment-form{grid-template-columns:1fr;padding:20px}.field.full,.appointment-form button{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.mobile-emergency{display:block;position:fixed;bottom:12px;left:4%;right:4%;z-index:30;text-align:center;box-shadow:0 8px 24px #0003}.copyright{padding-bottom:55px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>✆ 24/7 Emergency: +91 98765 43210</span><span>✉ care@citycarehospital.example &nbsp; | &nbsp; Serving with compassion</span></div></div>
+  <header><div class="container nav">
+    <a class="brand" href="#home"><span class="brand-mark">✚</span><span>City Care Hospital<small>MULTI-SPECIALITY CARE</small></span></a>
+    <button class="menu" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <nav class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#departments">Departments</a><a href="#doctors">Doctors</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="#appointment">Book Appointment</a>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="container"><div class="hero-content">
+      <span class="eyebrow">Your health, our priority</span><h1>Care that puts<br>people first.</h1>
+      <p>Modern medical care, experienced professionals and compassionate support — all under one roof.</p>
+      <div class="hero-actions"><a class="btn" href="#appointment">Book an Appointment</a><a class="btn outline" href="#departments">Explore Departments</a></div>
+    </div></div></section>
+    <div class="container quick"><div class="quick-grid">
+      <div class="quick-item"><div class="quick-icon">✚</div><div><strong>24/7 Emergency</strong><span>Always here when needed</span></div></div>
+      <div class="quick-item"><div class="quick-icon">♧</div><div><strong>Expert Doctors</strong><span>Dedicated care teams</span></div></div>
+      <div class="quick-item"><div class="quick-icon">♡</div><div><strong>Patient First</strong><span>Care with compassion</span></div></div>
+      <div class="quick-item"><div class="quick-icon">⌖</div><div><strong>Modern Facilities</strong><span>Advanced diagnostics</span></div></div>
+    </div></div>
+    <section id="about"><div class="container about-grid"><div class="about-photo"><div class="photo-note">Compassion • Excellence • Trust</div></div><div class="about-copy"><span class="kicker">About our hospital</span><h2>Healthcare with a human touch.</h2><p>City Care Hospital is designed around one simple promise: to provide dependable, respectful and patient-focused healthcare. Our multidisciplinary teams work together to support patients and their families at every step.</p><div class="checks"><span>Experienced care teams</span><span>Patient-friendly support</span><span>Modern diagnostic facilities</span><span>Emergency services</span></div><a class="btn" href="#contact">Contact Our Team</a></div></div></section>
+    <section class="soft" id="departments"><div class="container"><div class="section-head"><span class="kicker">Our departments</span><h2>Specialities for every stage of life</h2><p>Explore our key medical departments and find the care you need.</p></div><div class="cards">
+      <article class="card"><div class="card-icon">♡</div><h3>Cardiology</h3><p>Heart health evaluation, diagnosis and treatment by a dedicated team.</p></article>
+      <article class="card"><div class="card-icon">🧠</div><h3>Neurology</h3><p>Specialist care for conditions affecting the brain, spine and nerves.</p></article>
+      <article class="card"><div class="card-icon">🦴</div><h3>Orthopedics</h3><p>Bone, joint and mobility care to help you get moving again.</p></article>
+      <article class="card"><div class="card-icon">👶</div><h3>Pediatrics</h3><p>Thoughtful medical care for infants, children and adolescents.</p></article>
+      <article class="card"><div class="card-icon">🩺</div><h3>General Medicine</h3><p>Primary care, preventive health checks and ongoing medical support.</p></article>
+      <article class="card"><div class="card-icon">🧪</div><h3>Diagnostics</h3><p>Laboratory and imaging services to support timely clinical decisions.</p></article>
+    </div></div></section>
+    <section id="doctors"><div class="container"><div class="section-head"><span class="kicker">Meet our team</span><h2>Care from people who care</h2><p>Sample doctor profiles — replace these with your hospital's verified team details.</p></div><div class="doctor-grid">
+      <article class="doctor"><div class="doctor-pic">👨🏻‍⚕️</div><div class="doctor-info"><h3>Dr. Aarav Sharma</h3><p>Cardiology</p><span class="tag">CONSULTANT</span></div></article>
+      <article class="doctor"><div class="doctor-pic">👩🏻‍⚕️</div><div class="doctor-info"><h3>Dr. Ananya Verma</h3><p>Pediatrics</p><span class="tag">CONSULTANT</span></div></article>
+      <article class="doctor"><div class="doctor-pic">👨🏽‍⚕️</div><div class="doctor-info"><h3>Dr. Kabir Singh</h3><p>Orthopedics</p><span class="tag">CONSULTANT</span></div></article>
+    </div></div></section>
+    <section class="appointment" id="appointment"><div class="container appointment-grid"><div><span class="eyebrow">Appointments</span><h2>Let's make your health a priority.</h2><p>Send an appointment request and our reception team can contact you to confirm a suitable time.</p><p>For urgent medical emergencies, contact your local emergency service or go to the nearest emergency department.</p></div>
+      <form class="appointment-form" id="bookingForm"><div class="field"><label for="patient">Full name</label><input id="patient" required placeholder="Your name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" required type="tel" placeholder="Your phone number"></div><div class="field"><label for="department">Department</label><select id="department" required><option value="">Choose department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>General Medicine</option><option>Diagnostics</option></select></div><div class="field"><label for="date">Preferred date</label><input id="date" type="date" required></div><div class="field full"><label for="message">Message (optional)</label><textarea id="message" rows="3" placeholder="Briefly describe your request"></textarea></div><button class="btn" type="submit">Send Appointment Request</button><div class="notice field full">Demo form only: connect a secure booking backend before accepting real patient information.</div></form>
+    </div></section>
+    <section id="services"><div class="container"><div class="section-head"><span class="kicker">Patient services</span><h2>Support when it matters most</h2><p>Helpful services designed to make hospital visits easier.</p></div><div class="cards">
+      <article class="card"><div class="card-icon">🚑</div><h3>Emergency & Ambulance</h3><p>Emergency contact and ambulance coordination information.</p></article>
+      <article class="card"><div class="card-icon">🏥</div><h3>ICU & Critical Care</h3><p>Specialist monitoring and critical-care facilities.</p></article>
+      <article class="card"><div class="card-icon">💊</div><h3>Pharmacy</h3><p>Medication support and pharmacy services for patients.</p></article>
+      <article class="card"><div class="card-icon">🔬</div><h3>Laboratory</h3><p>Diagnostic testing services to support your care journey.</p></article>
+      <article class="card"><div class="card-icon">🛏️</div><h3>Inpatient Care</h3><p>Comfortable patient rooms and coordinated nursing support.</p></article>
+      <article class="card"><div class="card-icon">📋</div><h3>Health Checkups</h3><p>Preventive screening and wellness assessment options.</p></article>
+    </div></div></section>
+    <section class="soft"><div class="container"><div class="section-head"><span class="kicker">Patient experiences</span><h2>Kind words, caring moments</h2><p>Example testimonials for layout preview. Replace with genuine, consented reviews.</p></div><div class="reviews">
+      <article class="review"><div class="stars">★★★★★</div><p>“The staff made us feel supported and explained each step clearly.”</p><strong>— Patient family</strong></article>
+      <article class="review"><div class="stars">★★★★★</div><p>“The appointment process was simple and the team was welcoming.”</p><strong>— Outpatient visitor</strong></article>
+      <article class="review"><div class="stars">★★★★★</div><p>“A clean, calm environment with helpful people at every desk.”</p><strong>— Hospital visitor</strong></article>
+    </div></div></section>
+    <section id="contact"><div class="container"><div class="section-head"><span class="kicker">Get in touch</span><h2>We're here to help</h2><p>Update the sample contact information below before publishing.</p></div><div class="contact-grid"><div class="contact-list">
+      <div class="contact-row"><div class="quick-icon">⌖</div><div><b>Hospital address</b><span>Your hospital address, Varanasi, Uttar Pradesh, India</span></div></div>
+      <div class="contact-row"><div class="quick-icon">☎</div><div><b>Phone</b><span>+91 98765 43210</span></div></div>
+      <div class="contact-row"><div class="quick-icon">✉</div><div><b>Email</b><span>care@citycarehospital.example</span></div></div>
+      <div class="contact-row"><div class="quick-icon">◷</div><div><b>Emergency</b><span>Emergency department information — verify local availability</span></div></div>
+    </div><div class="map"><div><div style="font-size:42px">📍</div><b>Google Maps location</b><p>Add your verified Google Maps embed link here.</p></div></div></div></div></section>
+  </main>
+  <footer><div class="container"><div class="footer-grid"><div><h3>✚ City Care Hospital</h3><p>Modern healthcare with compassion, respect and a commitment to patient well-being.</p></div><div><h4>Quick links</h4><a href="#about">About us</a><a href="#departments">Departments</a><a href="#doctors">Our doctors</a><a href="#appointment">Appointments</a></div><div><h4>Patient care</h4><a href="#services">Our services</a><a href="#contact">Contact</a><a href="#appointment">Request appointment</a></div><div><h4>Contact</h4><p>Varanasi, Uttar Pradesh</p><p>+91 98765 43210</p><p>care@citycarehospital.example</p></div></div><div class="copyright">© 2026 City Care Hospital. Website demo — update sample details before launch.</div></div></footer>
+  <a class="btn red mobile-emergency" href="tel:+919876543210">☎ Emergency Call</a>
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=document.getElementById('patient').value.trim();
+      alert('Thank you, '+name+'. This demo form is not connected to a hospital booking system. Please contact reception to confirm an appointment.');
+      this.reset();
+    });
+    const dateInput=document.getElementById('date');
+    dateInput.min=new Date().toISOString().split('T')[0];
+    document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+  </script>
+</body>
+</html>
