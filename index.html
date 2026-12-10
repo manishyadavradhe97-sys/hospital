@@ -62,8 +62,8 @@
       <article class="doctor"><div class="doctor-pic">👩🏻‍⚕️</div><div class="doctor-info"><h3>Dr. Ananya Verma</h3><p>Pediatrics</p><span class="tag">CONSULTANT</span></div></article>
       <article class="doctor"><div class="doctor-pic">👨🏽‍⚕️</div><div class="doctor-info"><h3>Dr. Kabir Singh</h3><p>Orthopedics</p><span class="tag">CONSULTANT</span></div></article>
     </div></div></section>
-    <section class="appointment" id="appointment"><div class="container appointment-grid"><div><span class="eyebrow">Appointments</span><h2>Let's make your health a priority.</h2><p>Send an appointment request and our reception team can contact you to confirm a suitable time.</p><p>For urgent medical emergencies, contact your local emergency service or go to the nearest emergency department.</p></div>
-      <form class="appointment-form" id="bookingForm"><div class="field"><label for="patient">Full name</label><input id="patient" required placeholder="Your name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" required type="tel" placeholder="Your phone number"></div><div class="field"><label for="department">Department</label><select id="department" required><option value="">Choose department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>General Medicine</option><option>Diagnostics</option></select></div><div class="field"><label for="date">Preferred date</label><input id="date" type="date" required></div><div class="field full"><label for="message">Message (optional)</label><textarea id="message" rows="3" placeholder="Briefly describe your request"></textarea></div><button class="btn" type="submit">Send Appointment Request</button><div class="notice field full">Demo form only: connect a secure booking backend before accepting real patient information.</div></form>
+    <section class="appointment" id="appointment"><div class="container appointment-grid"><div><span class="eyebrow">Appointments</span><h2>Let's make your health a priority.</h2><p>Book a consultation with your preferred doctor. Our reception team can contact you to confirm the appointment.</p><div class="notice" style="display:inline-block;margin:8px 0 14px;padding:12px 16px;border-radius:10px;background:#ffffff18;color:white"><strong>Doctor consultation timing</strong><br>10:00 AM – 2:00 PM<br><small>Patient consultation hours</small></div><p>For urgent medical emergencies, contact your local emergency service or go to the nearest emergency department.</p></div>
+      <form class="appointment-form" id="bookingForm"><div class="field"><label for="patient">Full name</label><input id="patient" required maxlength="80" placeholder="Your name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" required type="tel" pattern="[0-9+()\- ]{8,18}" placeholder="Your phone number"></div><div class="field"><label for="doctor">Choose doctor</label><select id="doctor" required><option value="">Select a doctor</option><option>Dr. Aarav Sharma — Cardiology</option><option>Dr. Ananya Verma — Pediatrics</option><option>Dr. Kabir Singh — Orthopedics</option></select></div><div class="field"><label for="date">Appointment date</label><input id="date" type="date" required></div><div class="field full"><label for="time">Available 15-minute appointment slot</label><select id="time" required disabled><option value="">First select doctor and date</option></select><small id="slotStatus" style="display:block;margin-top:7px;color:#526477">Each slot is reserved for one patient per doctor.</small></div><button class="btn" type="submit">Book Doctor Appointment</button><div class="notice field full" id="bookingNotice" role="status">Demo booking: appointments are saved only in this browser on this device. A shared hospital booking system requires a secure backend.</div></form>
     </div></section>
     <section id="services"><div class="container"><div class="section-head"><span class="kicker">Patient services</span><h2>Support when it matters most</h2><p>Helpful services designed to make hospital visits easier.</p></div><div class="cards">
       <article class="card"><div class="card-icon">🚑</div><h3>Emergency & Ambulance</h3><p>Emergency contact and ambulance coordination information.</p></article>
@@ -88,14 +88,56 @@
   <footer><div class="container"><div class="footer-grid"><div><h3>✚ City Care Hospital</h3><p>Modern healthcare with compassion, respect and a commitment to patient well-being.</p></div><div><h4>Quick links</h4><a href="#about">About us</a><a href="#departments">Departments</a><a href="#doctors">Our doctors</a><a href="#appointment">Appointments</a></div><div><h4>Patient care</h4><a href="#services">Our services</a><a href="#contact">Contact</a><a href="#appointment">Request appointment</a></div><div><h4>Contact</h4><p>Varanasi, Uttar Pradesh</p><p>+91 98765 43210</p><p>care@citycarehospital.example</p></div></div><div class="copyright">© 2026 City Care Hospital. Website demo — update sample details before launch.<br><strong>Developed by Gautam Singhaniya</strong></div></div></footer>
   <a class="btn red mobile-emergency" href="tel:+919876543210">☎ Emergency Call</a>
   <script>
-    document.getElementById('bookingForm').addEventListener('submit',function(e){
+    // Demo scheduler: one patient per 15-minute slot for each doctor and date.
+    // localStorage is browser/device-specific; use a server database for live multi-device bookings.
+    const bookingForm=document.getElementById('bookingForm');
+    const doctorInput=document.getElementById('doctor');
+    const dateInput=document.getElementById('date');
+    const timeInput=document.getElementById('time');
+    const slotStatus=document.getElementById('slotStatus');
+    const bookingNotice=document.getElementById('bookingNotice');
+    const STORAGE_KEY='cityCareDoctorAppointmentsV1';
+    const slots=[];
+    for(let minutes=10*60;minutes<14*60;minutes+=15){
+      const end=minutes+15;
+      const format=m=>{const h=Math.floor(m/60),min=m%60;return `${((h+11)%12)+1}:${String(min).padStart(2,'0')} ${h<12?'AM':'PM'}`;};
+      slots.push({value:format(minutes),label:`${format(minutes)} – ${format(end)}`});
+    }
+    function getBookings(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
+    function refreshSlots(){
+      const doctor=doctorInput.value,date=dateInput.value;
+      timeInput.innerHTML='<option value="">Choose an available slot</option>';
+      if(!doctor||!date){timeInput.disabled=true;slotStatus.textContent='First select a doctor and appointment date.';return;}
+      const booked=getBookings().filter(b=>b.doctor===doctor&&b.date===date).map(b=>b.time);
+      slots.forEach(slot=>{
+        const option=document.createElement('option');option.value=slot.value;
+        option.textContent=booked.includes(slot.value)?`${slot.label} — Booked`:`${slot.label} — Available`;
+        option.disabled=booked.includes(slot.value);timeInput.appendChild(option);
+      });
+      const remaining=slots.length-booked.length;
+      timeInput.disabled=remaining===0;
+      slotStatus.textContent=remaining?`${remaining} of ${slots.length} slots available. Each patient gets 15 minutes.`:'All appointments are booked for this doctor on this date. Please choose another date.';
+    }
+    dateInput.min=new Date().toLocaleDateString('en-CA');
+    doctorInput.addEventListener('change',refreshSlots);
+    dateInput.addEventListener('change',refreshSlots);
+    bookingForm.addEventListener('submit',function(e){
       e.preventDefault();
       const name=document.getElementById('patient').value.trim();
-      alert('Thank you, '+name+'. This demo form is not connected to a hospital booking system. Please contact reception to confirm an appointment.');
-      this.reset();
+      const phone=document.getElementById('phone').value.trim();
+      const doctor=doctorInput.value,date=dateInput.value,time=timeInput.value;
+      if(!time){bookingNotice.textContent='Please select an available appointment slot.';return;}
+      const bookings=getBookings();
+      if(bookings.some(b=>b.doctor===doctor&&b.date===date&&b.time===time)){
+        bookingNotice.textContent='Sorry, this slot has just been booked. Please choose another available time.';refreshSlots();return;
+      }
+      const booking={id:'CC-'+Date.now().toString(36).toUpperCase(),name,phone,doctor,date,time,createdAt:new Date().toISOString()};
+      bookings.push(booking);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(bookings));}
+      catch{bookingNotice.textContent='Could not save this demo booking in this browser. Please try again.';return;}
+      bookingNotice.textContent=`Booking saved in this browser. Confirmation: ${booking.id}. ${name}, your slot is ${time} on ${date} with ${doctor}. Please call reception to confirm a real visit.`;
+      bookingForm.reset();refreshSlots();
     });
-    const dateInput=document.getElementById('date');
-    dateInput.min=new Date().toISOString().split('T')[0];
     document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
   </script>
 </body>
